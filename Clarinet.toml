@@ -5,6 +5,16 @@ authors = []
 telemetry = true
 cache_dir = './.cache'
 requirements = []
+[contracts.logistics-tracker]
+path = 'contracts/logistics-tracker.clar'
+clarity_version = 3
+epoch = 'latest'
+
+[contracts.product-lifecycle]
+path = 'contracts/product-lifecycle.clar'
+clarity_version = 3
+epoch = 'latest'
+
 [contracts.product-lifecycle-tracker]
 path = 'contracts/product-lifecycle-tracker.clar'
 clarity_version = 3
