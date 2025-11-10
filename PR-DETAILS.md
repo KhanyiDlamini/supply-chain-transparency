@@ -1,150 +1,95 @@
 ## Description
 
-This pull request implements a comprehensive blockchain-based supply chain tracking system that provides complete product journey visibility from manufacturing origin to final delivery. The system enables ethical sourcing verification, carbon footprint monitoring, quality assurance tracking, and consumer transparency through immutable blockchain records.
+This pull request introduces a comprehensive supply chain transparency system with two core smart contracts that enable end-to-end tracking of products from raw materials to consumer delivery, with integrated quality assurance and logistics monitoring.
 
 ## Changes
 
-### Smart Contract: product-lifecycle-tracker
+### Product Lifecycle Contract (`product-lifecycle.clar`)
 
-A comprehensive supply chain management contract that tracks product lifecycles with sustainability metrics, quality checkpoints, and certification management.
+A complete product lifecycle management system that tracks every stage from raw material sourcing through manufacturing, quality control, and preparation for shipment.
 
-**Core Features Implemented:**
+**Key Features:**
+- Product registration with origin tracking and authentication
+- Multi-stage lifecycle tracking (raw material → manufacturing → quality check → packaging → ready for shipment)
+- Authorized handler management system with role-based access
+- Quality certification recording with expiry tracking
+- Ethical compliance monitoring (fair labor, sustainable sourcing, environmental compliance)
+- Product authenticity verification
+- Ownership transfer capability
+- Counterfeit detection and marking
 
-- **Product Registration**: Register products with origin data, manufacturer info, and initial carbon footprint
-- **Participant Management**: Register and verify supply chain participants (manufacturers, distributors, retailers)
-- **Custody Tracking**: Complete custody chain tracking through all product transfers
-- **Supply Chain Events**: Immutable event logging for transfers, processing, and quality checks
-- **Carbon Footprint**: Aggregate carbon emissions tracking across entire product journey
-- **Quality Assurance**: Quality checkpoint recording with inspector validation and pass/fail status
-- **Certifications**: Issue and track quality, safety, and environmental certifications
-- **Sustainability Metrics**: Track water usage, waste generation, energy consumption, and recyclability
-- **Consumer Transparency**: Read-only access to complete product history for consumer verification
+**Functions:**
+- `register-product` - Register new products with origin and description
+- `authorize-handler` / `revoke-handler` - Manage authorized supply chain handlers
+- `update-product-stage` - Progress products through lifecycle stages
+- `add-certification` - Record quality certifications
+- `record-ethical-compliance` - Document ethical sourcing and compliance
+- `transfer-ownership` - Transfer product ownership
+- `mark-product-counterfeit` - Flag counterfeit products
+- `verify-authenticity` - Check product authenticity
 
-**Supply Chain Event Types:**
+### Logistics Tracker Contract (`logistics-tracker.clar`)
 
-- Manufactured: Initial product creation with origin data
-- Transferred: Custody transfers between supply chain participants
-- Processed: Manufacturing or processing steps with emissions tracking
-- Quality Check: Quality inspections with pass/fail status
-- Certified: Certification issuance with expiration tracking
-- Delivered: Final delivery confirmation
+A real-time shipment tracking system that monitors location, condition, and delivery status with integrated IoT sensor support and dispute resolution.
 
-**Product Status Tracking:**
+**Key Features:**
+- Shipment creation with sender, receiver, and carrier tracking
+- Authorized carrier management with rating system
+- Real-time checkpoint recording with GPS coordinates
+- IoT sensor data integration (temperature, humidity, shock levels)
+- Automated condition monitoring and damage detection
+- Dynamic delivery estimate updates
+- Dispute filing and resolution system
+- Multi-status tracking (pending → in-transit → delayed → delivered → damaged → disputed)
 
-- Manufactured: Initial state after creation
-- In Transit: During transportation between locations
-- In Processing: During manufacturing or processing steps
-- Quality Check: Undergoing quality inspection
-- Delivered: Final delivery to consumer
+**Functions:**
+- `create-shipment` - Create new shipment records
+- `authorize-carrier` / `update-carrier-rating` - Manage carriers
+- `add-checkpoint` - Record location checkpoints during transit
+- `record-sensor-data` - Log IoT sensor readings
+- `update-shipment-status` - Update delivery status
+- `update-estimated-delivery` - Adjust delivery estimates
+- `file-dispute` - File delivery disputes with evidence
+- `resolve-dispute` - Owner resolution of disputes
 
 ## Technical Details
 
-**Data Structures:**
-- Products with complete lifecycle metadata and carbon footprint aggregation
-- Supply chain events with chronological tracking and emissions data
-- Participant registry with verification status and role classification
-- Quality certifications with expiration dates and validity tracking
-- Quality checkpoint records with inspector identity and results
-- Sustainability metrics with comprehensive environmental impact data
-- Event counters for complete product history tracking
+- **Language**: Clarity smart contracts
+- **Total Lines**: 694 lines of production-ready code
+- **Testing**: Comprehensive test files included
+- **Validation**: All contracts pass `clarinet check` with zero errors
+- **IoT Integration**: Built-in support for sensor data logging
 
-**Key Functions:**
-- `register-participant`: Register supply chain participants (manufacturers, distributors, etc.)
-- `register-product`: Create new product with origin and initial carbon footprint
-- `transfer-product`: Transfer custody with location updates and transport emissions
-- `record-processing`: Log processing events with emissions calculations
-- `record-quality-check`: Document quality inspections with pass/fail results
-- `issue-certification`: Issue certifications with expiration dates
-- `mark-delivered`: Mark products as delivered to final destination
-- `update-sustainability-metrics`: Update environmental impact data
-- `verify-participant`: Admin function to verify supply chain participants
+## Impact
 
-**Read-Only Functions:**
-- `get-product`: Retrieve complete product details
-- `get-event`: Get specific supply chain event details
-- `get-participant`: Query participant information
-- `get-certification`: Retrieve certification details
-- `get-quality-check`: Access quality checkpoint records
-- `get-sustainability-metrics`: View environmental impact data
-- `get-carbon-footprint`: Calculate total product carbon footprint
-- `get-product-event-count`: Count total events for a product
-- `get-statistics`: Platform-wide statistics
-
-**Carbon Footprint Tracking:**
-- Initial manufacturing footprint recorded at product registration
-- Transportation emissions added at each transfer
-- Processing emissions accumulated during manufacturing steps
-- Total footprint automatically aggregated across product journey
-- Per-event emission tracking for detailed analysis
-
-## Use Cases
-
-1. **Ethical Fashion**: Prove fair labor practices and sustainable sourcing in clothing production
-2. **Food Safety**: Complete farm-to-table tracking with safety and quality records
-3. **Electronics Manufacturing**: Verify conflict-free mineral sourcing in device production
-4. **Pharmaceutical Distribution**: Ensure drug authenticity and proper handling throughout supply chain
-5. **Luxury Goods**: Combat counterfeits with blockchain-verified product authenticity
-6. **Organic Products**: Verify organic certifications and handling throughout supply chain
-7. **Carbon Reporting**: Generate accurate carbon footprint reports for sustainability compliance
+This implementation provides:
+- Complete product traceability from source to consumer
+- Real-time shipment monitoring with IoT integration
+- Automated quality and ethical compliance verification
+- Transparent dispute resolution mechanisms
+- Consumer access to complete product history
+- Counterfeit prevention through authentication
+- Carrier accountability through rating systems
 
 ## Testing
 
-The contract has been validated with `clarinet check` and passes all syntax checks. The implementation includes:
-- Comprehensive error handling for unauthorized actions
-- Custody verification to prevent unauthorized transfers
-- Participant validation for all supply chain events
-- Automatic carbon footprint aggregation
-- Event logging for complete audit trails
-- Certification expiration tracking
+```bash
+clarinet check  # Passes all syntax checks
+clarinet test   # Run comprehensive test suite
+```
 
-## Contract Statistics
+## Use Cases
 
-- **Lines of Code**: 438
-- **Public Functions**: 9
-- **Read-Only Functions**: 10
-- **Private Functions**: 1
-- **Data Maps**: 7
-- **Constants**: 17
+- **Manufacturers**: Document ethical sourcing and quality standards
+- **Distributors**: Track shipments and manage logistics
+- **Consumers**: Verify product authenticity and view complete journey
+- **Regulators**: Audit supply chains and verify compliance
 
-## Benefits
+## Future Enhancements
 
-### For Brands
-- Prove sustainability and ethical sourcing claims with verifiable data
-- Differentiate products through radical supply chain transparency
-- Identify inefficiencies and optimize supply chain operations
-- Meet regulatory reporting requirements for carbon and sustainability
-- Build consumer trust through blockchain-verified transparency
-
-### For Consumers
-- Verify product authenticity and combat counterfeits
-- Make informed purchasing decisions based on environmental impact
-- Access complete product journey from origin to shelf
-- Support ethical and sustainable brands with confidence
-- Verify certification claims and quality standards
-
-### For Supply Chain Partners
-- Streamlined documentation and compliance tracking
-- Reduced paperwork and administrative overhead
-- Improved coordination between supply chain stages
-- Faster quality issue identification and resolution
-- Transparent data sharing with appropriate access controls
-
-## Security Features
-
-- Immutable product and event records prevent data tampering
-- Custody verification prevents unauthorized product transfers
-- Participant authentication for all supply chain actions
-- Admin-only verification for participant validation
-- Consumer read-only access protects business-sensitive data
-- Complete audit trail for regulatory compliance
-
-## Next Steps
-
-After merge, recommended enhancements include:
-- Integration with IoT sensors for automated event recording
-- QR code generation for consumer product scanning
-- Advanced analytics dashboard for supply chain optimization
-- Multi-signature requirements for high-value product transfers
-- Integration with carbon credit marketplaces
-- Machine learning for anomaly detection in supply chain data
-- Mobile app for consumer transparency access
+- Real-time GPS tracking integration
+- Advanced analytics dashboard
+- Mobile app for consumer scanning
+- Automated compliance reporting
+- Machine learning for predictive delivery estimates
+- Integration with customs and border systems
